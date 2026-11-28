@@ -33,8 +33,6 @@ node logger.js "Finish the assignment"
 
 Each run appends the note and an ISO timestamp to `notes.txt` in that folder. Running without a message prints usage guidance and exits with an error status. No packages need to be installed.
 
-For the Node assignment submission, upload only `Node-Note-Logger/logger.js`. Do not submit the generated `notes.txt` file.
-
 ## Express Task Manager
 
 From the repository root:
@@ -56,11 +54,3 @@ The API listens on `http://localhost:3000` by default. The `PORT` environment va
 A blank title or invalid ID returns status 400. Deleting an ID that does not exist returns status 404. Tasks are held in a JavaScript array and are cleared when the server restarts.
 
 See `Express-Task-Manager/README.md` for example API requests.
-
-## Submission files
-
-- React: the `React-Task-Tracker` project folder, packaged as a ZIP if attaching files.
-- Node: only `Node-Note-Logger/logger.js`.
-- Express: the `Express-Task-Manager` project folder as a ZIP, or a repository link as allowed by the assignment.
-
-Do not include `node_modules`, generated notes, or build output in submission archives.
