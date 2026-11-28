@@ -1,14 +1,43 @@
-# Express To-Do List API
+# Full Stack Development Assignments
 
-A small Express.js server for managing a to-do list. Tasks are kept in a JavaScript array while the server is running.
+This repository contains three separate class assignments.
 
-## Requirements
+| Project folder | Assignment |
+| --- | --- |
+| `React-Task-Tracker` | React task tracker with priority sorting, status filters, completion controls, and productivity analytics |
+| `Node-Note-Logger` | Node.js command-line note logger |
+| `Express-Task-Manager` | Express.js in-memory task manager REST API |
 
-- Node.js and npm
+## React Task Tracker
 
-## Run the server
+From the repository root:
 
-Open a terminal at the repository folder, then run:
+```powershell
+cd React-Task-Tracker
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. To create a production build, run `npm run build` inside the same folder.
+
+The application uses functional components and React hooks. Its reusable components are `TaskForm`, `TaskList`, `TaskItem`, and `Analytics`.
+
+## Node Note Logger
+
+From the repository root:
+
+```powershell
+cd Node-Note-Logger
+node logger.js "Finish the assignment"
+```
+
+Each run appends the note and an ISO timestamp to `notes.txt` in that folder. Running without a message prints usage guidance and exits with an error status. No packages need to be installed.
+
+For the Node assignment submission, upload only `Node-Note-Logger/logger.js`. Do not submit the generated `notes.txt` file.
+
+## Express Task Manager
+
+From the repository root:
 
 ```powershell
 cd Express-Task-Manager
@@ -16,49 +45,22 @@ npm install
 npm start
 ```
 
-The server runs at `http://localhost:3000`. Keep the terminal open while using the API.
+The API listens on `http://localhost:3000` by default. The `PORT` environment variable can override the port.
 
-## API endpoints
-
-| Method | URL | What it does |
+| Method | Route | Behavior |
 | --- | --- | --- |
-| GET | `/tasks` | Returns all tasks |
-| POST | `/tasks` | Adds a task |
-| DELETE | `/tasks/:id` | Deletes a task by its ID |
+| GET | `/tasks` | Returns all tasks with status 200 |
+| POST | `/tasks` | Accepts JSON containing a non-empty `title` and creates a task with status 201 |
+| DELETE | `/tasks/:id` | Deletes a task by ID and returns status 204 |
 
-### View tasks
+A blank title or invalid ID returns status 400. Deleting an ID that does not exist returns status 404. Tasks are held in a JavaScript array and are cleared when the server restarts.
 
-Open `http://localhost:3000/tasks` in a browser, or use PowerShell:
+See `Express-Task-Manager/README.md` for example API requests.
 
-```powershell
-Invoke-RestMethod -Uri http://localhost:3000/tasks
-```
+## Submission files
 
-The list is empty when the server first starts.
+- React: the `React-Task-Tracker` project folder, packaged as a ZIP if attaching files.
+- Node: only `Node-Note-Logger/logger.js`.
+- Express: the `Express-Task-Manager` project folder as a ZIP, or a repository link as allowed by the assignment.
 
-### Add a task
-
-Send a JSON body with a non-empty `title`. In PowerShell:
-
-```powershell
-Invoke-RestMethod -Method Post `
-  -Uri http://localhost:3000/tasks `
-  -ContentType "application/json" `
-  -Body '{"title":"Read a book"}'
-```
-
-The server responds with the new task, including its ID and `completed` status.
-
-### Delete a task
-
-Replace `1` with the task's ID:
-
-```powershell
-Invoke-WebRequest -Method Delete -Uri http://localhost:3000/tasks/1
-```
-
-A successful delete returns status `204` with no response body. A blank title returns `400`, an invalid ID returns `400`, and an ID that does not exist returns `404`.
-
-## Note about task storage
-
-Tasks are stored in memory only. They are cleared whenever the server stops or restarts.
+Do not include `node_modules`, generated notes, or build output in submission archives.

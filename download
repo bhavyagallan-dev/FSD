@@ -1,4 +1,6 @@
-node_modules/
+**/node_modules/
+**/dist/
+Node-Note-Logger/notes.txt
 .env
 .env.*
 !.env.example
